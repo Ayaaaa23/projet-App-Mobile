@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'audio_page.dart'; // La page suivante qu'on créera après
+import 'audio_page.dart';
 
 class ScriptPage extends StatefulWidget {
   const ScriptPage({super.key});
@@ -9,7 +9,6 @@ class ScriptPage extends StatefulWidget {
 }
 
 class _ScriptPageState extends State<ScriptPage> {
-  // On simule des données générées par l'IA
   final List<String> _slogans = [
     'L\'excellence à portée de main.',
     'Votre satisfaction, notre priorité.',
@@ -32,15 +31,16 @@ class _ScriptPageState extends State<ScriptPage> {
           children: [
             const Text(
               'Slogans proposés',
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.white), // Texte en blanc
             ),
             const SizedBox(height: 12),
+            
             // Liste des slogans
             ...List.generate(_slogans.length, (index) {
               return Card(
                 color: _selectedSloganIndex == index 
-                    ? Theme.of(context).colorScheme.primary.withOpacity(0.1) 
-                    : null,
+                    ? Theme.of(context).colorScheme.primary.withOpacity(0.2) 
+                    : Colors.grey.shade900, // Fond des cartes en gris foncé
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(8),
                   side: BorderSide(
@@ -50,7 +50,10 @@ class _ScriptPageState extends State<ScriptPage> {
                   ),
                 ),
                 child: RadioListTile<int>(
-                  title: Text(_slogans[index]),
+                  title: Text(
+                    _slogans[index],
+                    style: const TextStyle(color: Colors.white), // Texte des slogans en blanc
+                  ),
                   value: index,
                   groupValue: _selectedSloganIndex,
                   onChanged: (int? value) {
@@ -65,9 +68,10 @@ class _ScriptPageState extends State<ScriptPage> {
             const SizedBox(height: 24),
             const Text(
               'Durée de la publicité',
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.white),
             ),
             const SizedBox(height: 12),
+            
             DropdownButtonFormField<String>(
               value: _selectedDuration,
               decoration: const InputDecoration(
@@ -85,15 +89,17 @@ class _ScriptPageState extends State<ScriptPage> {
             const SizedBox(height: 24),
             const Text(
               'Aperçu du script',
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.white),
             ),
             const SizedBox(height: 12),
+            
+            
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: Colors.grey.shade100,
+                color: const Color(0xFF1E1317), // Fond sombre pour coller au thème
                 borderRadius: BorderRadius.circular(8),
-                border: Border.all(color: Colors.grey.shade300),
+                border: Border.all(color: Colors.white24), // Bordure claire
               ),
               child: const Text(
                 "[Musique énergique en fond]\n\n"
@@ -102,9 +108,15 @@ class _ScriptPageState extends State<ScriptPage> {
                 "Ne ratez pas nos offres exceptionnelles cette semaine !\n\n"
                 "Passez nous voir dès aujourd'hui. L'excellence à portée de main !\n\n"
                 "[Fin de la musique]",
-                style: TextStyle(fontSize: 16, height: 1.5, fontStyle: FontStyle.italic),
+                style: TextStyle(
+                  fontSize: 16, 
+                  height: 1.5, 
+                  fontStyle: FontStyle.italic,
+                  color: Colors.white, // Texte en blanc
+                ),
               ),
             ),
+            
             
             const SizedBox(height: 32),
 
